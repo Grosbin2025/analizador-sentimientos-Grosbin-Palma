@@ -45,7 +45,4 @@ if st.button("Analizar Sentimiento"):
         st.write(f"**Confianza del modelo:** {confidence:.2f}%")
         
         
-        with st.expander("Ver detalles técnicos"):
-            st.info(f"Texto procesado por el modelo: {cleaned_text}")
-    else:
-        st.info("Por favor, ingresa un texto para analizar.")
+     
