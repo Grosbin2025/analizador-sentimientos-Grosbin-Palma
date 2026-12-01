@@ -6,58 +6,6 @@ import re
 st.set_page_config(page_title="Analizador de Sentimientos", page_icon="🧠", layout="wide")
 
 
-st.markdown("""
-    <style>
-    /* Fondo principal */
-    .stApp {
-        background-color: #f4f6f9;
-    }
-    
-    /* Estilo del botón principal */
-    .stButton>button {
-        background-color: #4CAF50;
-        color: white;
-        border-radius: 12px;
-        padding: 12px 24px;
-        font-weight: bold;
-        font-size: 16px;
-        border: none;
-        transition: 0.3s;
-        width: 100%;
-    }
-    .stButton>button:hover {
-        background-color: #45a049;
-        transform: scale(1.02);
-    }
-    
-    /* Estilo del cuadro de texto */
-    .stTextArea textarea {
-        border-radius: 10px;
-        border: 2px solid #d1d5db;
-        font-size: 16px;
-    }
-    
-    /* Estilo de la barra lateral */
-    [data-testid="stSidebar"] {
-        background-color: #1f2937;
-        color: white;
-    }
-    [data-testid="stSidebar"] h1, [data-testid="stSidebar"] p, [data-testid="stSidebar"] h3 {
-        color: white;
-    }
-    
-    /* Tarjeta de resultado */
-    .result-card {
-        padding: 20px;
-        border-radius: 15px;
-        text-align: center;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        margin-top: 20px;
-    }
-    </style>
-""", unsafe_allow_html=True)
-
-
 @st.cache_resource
 def load_model():
     return joblib.load('modelo_sentimientos.joblib')
