@@ -2,6 +2,7 @@ import streamlit as st
 import joblib
 import requests
 import urllib.parse
+import re
 
 st.set_page_config(page_title="Analizador de Sentimientos", page_icon="📝")
 
@@ -21,6 +22,14 @@ def traducir_texto(texto):
     except Exception as e:
         return texto 
 
+
+def clean_text(text):
+    text = text.lower() 
+    text = re.sub(r'<.*?>', '', text) 
+    text = re.sub(r'[^a-z\s]', '', text) 
+    text = re.sub(r'\s+', ' ', text).strip() 
+    return text
+
 st.title("Computación en la Nube - Analizador de Sentimientos")
 st.write("Estudiante: **Grosbin Jafeth Palma**")
 st.write("Escribe una reseña y presiona el botón para saber si es Positiva, Negativa o Neutral.")
@@ -32,12 +41,13 @@ if st.button("Analizar Sentimiento"):
         try:
             with st.spinner("Traduciendo y analizando..."):
                 
-               
+             
                 translated_text = traducir_texto(review_text)
                 
-               
-                prediction = model.predict([translated_text])[0]
-                probabilities = model.predict_proba([translated_text])[0]
+                cleaned_translated_text = clean_text(translated_text)
+                
+                prediction = model.predict([cleaned_translated_text])[0]
+                probabilities = model.predict_proba([cleaned_translated_text])[0]
                 confidence = probabilities.max() * 100
             
             st.subheader("Resultado:")
@@ -52,7 +62,8 @@ if st.button("Analizar Sentimiento"):
             st.write(f"**Confianza del modelo:** {confidence:.2f}%")
            
             with st.expander("Ver traducción al inglés usada por el modelo"):
-                st.info(translated_text)
+                st.info(f"Texto traducido: {translated_text}")
+                st.info(f"Texto limpio (el que lee la IA): {cleaned_translated_text}")
                 
         except Exception as e:
             st.error(f"Ocurrió un error al procesar el texto: {e}")
