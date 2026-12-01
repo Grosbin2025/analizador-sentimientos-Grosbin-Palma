@@ -1,6 +1,7 @@
 import streamlit as st
 import joblib
-from deep_translator import GoogleTranslator
+import requests
+import urllib.parse
 
 st.set_page_config(page_title="Analizador de Sentimientos", page_icon="📝")
 
@@ -10,9 +11,19 @@ def load_model():
 
 model = load_model()
 
-st.title("Computacion en l Nube-Analizador de Sentimientos de Reseñas-Grosbin Jafeth Palma")
-st.write("Escribe una reseña  y presiona el botón para saber si es Positiva, Negativa o Neutral.")
 
+def traducir_texto(texto):
+    try:
+        url = "https://api.mymemory.translated.net/get?q=" + urllib.parse.quote(texto) + "&langpair=es|en"
+        respuesta = requests.get(url)
+        datos = respuesta.json()
+        return datos['responseData']['translatedText']
+    except Exception as e:
+        return texto 
+
+st.title("Computación en la Nube - Analizador de Sentimientos")
+st.write("Estudiante: **Grosbin Jafeth Palma**")
+st.write("Escribe una reseña y presiona el botón para saber si es Positiva, Negativa o Neutral.")
 
 review_text = st.text_area("Escribe tu reseña aquí:", height=150)
 
@@ -20,14 +31,14 @@ if st.button("Analizar Sentimiento"):
     if review_text.strip() != "":
         try:
             with st.spinner("Traduciendo y analizando..."):
-              
-                translated_text = GoogleTranslator(source='auto', target='en').translate(review_text)
                 
+               
+                translated_text = traducir_texto(review_text)
                 
+               
                 prediction = model.predict([translated_text])[0]
                 probabilities = model.predict_proba([translated_text])[0]
                 confidence = probabilities.max() * 100
-            
             
             st.subheader("Resultado:")
             
