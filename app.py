@@ -34,7 +34,7 @@ with st.sidebar:
 
 
 st.title("Analizador de Sentimientos de Reseñas")
-st.write("Descubre si una reseña es Positiva, Negativa o Neutral usando Inteligencia Artificial.")
+st.write("Descubre si una reseña es Positiva, Negativa o Neutral")
 
 
 review_text = st.text_area("Escribe tu reseña :")
