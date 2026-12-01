@@ -21,7 +21,6 @@ def clean_text(text):
 
 
 with st.sidebar:
-    st.title("🧠 Sobre el Proyecto")
     st.write("**Estudiante:** Grosbin Jafeth Palma")
     st.write("**Asignatura:** Computación en la Nube")
     st.divider()
