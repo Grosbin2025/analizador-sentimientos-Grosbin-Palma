@@ -1,4 +1,4 @@
-## analizador-sentimientos-Grosbin-Palma
+## Analizador-sentimientos-Grosbin-Palma
 
 * **Estudiante:** Grosbin Jafeth Gutierrez Palma
 * **Descripción:** Servicio web desarrollado con NLP y Machine Learning (Regresión Logística + TF-IDF) capaz de clasificar reseñas de Amazon en Positivo, Negativo o Neutral
